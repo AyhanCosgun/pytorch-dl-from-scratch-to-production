@@ -1,15 +1,7 @@
 import torch
 import torch.nn as nn
-import importlib.util
-from pathlib import Path
 
-_tokenizer_spec = importlib.util.spec_from_file_location(
-    "dl_tokenizer", Path(__file__).with_name("tokenize.py")
-)
-_tokenizer = importlib.util.module_from_spec(_tokenizer_spec)
-_tokenizer_spec.loader.exec_module(_tokenizer)
-build_vocabulary = _tokenizer.build_vocabulary
-encode = _tokenizer.encode
+from tokenizer import build_vocabulary, encode
 
 
 def scaled_dot_product_self_attention(

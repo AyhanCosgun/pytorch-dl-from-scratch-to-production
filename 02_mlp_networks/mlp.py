@@ -20,3 +20,18 @@ class MLP(nn.Module):
         Defines the forward pass of the MLP.
         """
         return self.net(x)
+
+
+def main():
+    """
+    Main function to demonstrate the MLP.
+    """
+    torch.manual_seed(42)
+    model = MLP(4, 8, 3)
+    print(model)
+    out = model(torch.randn(5, 4))
+    print("Output shape:", out.shape)
+
+
+if __name__ == "__main__":
+    main()

@@ -20,7 +20,7 @@ class MLP(nn.Module):
         self.net = nn.Sequential(
             nn.Linear(in_features, hidden),
             nn.ReLU(),
-            #nn.Dropout(p=0.5),
+            nn.Dropout(p=0.5),
             nn.Linear(hidden, out_features)
         )
 
@@ -125,25 +125,21 @@ def main() -> None:
     """
     torch.manual_seed(42)
 
-    # sample_size_per_class = 100
-    num_epochs = 500
+    sample_size_per_class = 100
+    num_epochs = 300
 
-    # class_0, class_1 = build_random_dataset(num_samples=sample_size_per_class)
+    class_0, class_1 = build_random_dataset(num_samples=sample_size_per_class)
 
-    # X_train, y_train, X_val, y_val = train_val_stratify_split(
-    #     class_0, class_1, val_ratio=0.2)
-
-    class_0, class_1 = build_random_dataset(num_samples=100)
     X_train, y_train, X_val, y_val = train_val_stratify_split(
         class_0, class_1, val_ratio=0.2)
 
     # Add label noise to the training labels
     # in order to see the effect of dropout and weight decay
-    y_train = add_label_noise(y_train, noise_rate=0.2)
+    # y_train = add_label_noise(y_train, noise_rate=0.2)
 
     dataset_train = BlobDataset(X_train, y_train)
 
-    loader = DataLoader(dataset_train, batch_size=16, shuffle=True)
+    loader = DataLoader(dataset_train, batch_size=32, shuffle=True)
     print(f"Batches per epoch: {len(loader)}")
 
     model = MLP(2, 128, 2)
@@ -152,7 +148,7 @@ def main() -> None:
 
     # Define an optimizer (Stochastic Gradient Descent)
     # The learning rate is set to 0.01 by trial and error
-    optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.01, weight_decay=0.1)
 
     # training loop
     model.train()

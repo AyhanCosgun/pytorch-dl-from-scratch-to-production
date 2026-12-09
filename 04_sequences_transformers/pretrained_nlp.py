@@ -8,28 +8,22 @@ def main():
     and prints the predicted label and score for each.
     """
 
+    # classifier = pipeline("sentiment-analysis")
+
+    # print(classifier.model.name_or_path)
+
     model_name = (
         "distilbert/distilbert-base-uncased-finetuned-sst-2-english"
     )
 
     classifier = pipeline(
         task="sentiment-analysis",
-        local_files_only=True,
         model=model_name,
         )
 
-    # classifier = pipeline("sentiment-analysis")
-
-    # print(classifier.model.name_or_path)
-
     sentences = [
-        "This film was filmed in Anatolia.",
-        "This film was filmed in Greece.",
-        "This film was filmed in a village.",
-        "This film was filmed in France.",
-        "This film was filmed in Germany.",
-        "This film was filmed in Eastern Turkey.",
-        "This film was filmed in Afghanistan.",
+        "I loved this movie, it was fantastic!",
+        "This is the worst thing I have ever seen."
     ]
 
     results = classifier(sentences)
